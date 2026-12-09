@@ -3,6 +3,8 @@
 
 Deterministic: no randomness, no network, no input files. The review is
 a single fixed string, written as UTF-8 to <output dir>/entry.txt.
+The gate allows 1 to 199 characters, so the program refuses to write
+an over-long review instead of handing in an invalid entry.
 The output directory comes from MAKEFUN_OUTPUT_DIR when set, else /output.
 """
 
