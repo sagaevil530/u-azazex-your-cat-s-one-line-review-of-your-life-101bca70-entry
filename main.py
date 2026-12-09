@@ -18,6 +18,9 @@ REVIEW = (
 MAX_CHARS = 199
 
 
+MAX_CHARS = 199
+
+
 def main() -> int:
     text = REVIEW.strip()
     if not text:
@@ -28,7 +31,7 @@ def main() -> int:
               file=sys.stderr)
         return 1
 
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
